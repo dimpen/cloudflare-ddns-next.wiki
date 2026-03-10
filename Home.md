@@ -54,10 +54,10 @@ This is called **"priority"** mechanism and now you can configure the list to ad
 
 The old behavior was to check 1.1.1.1 and if it fails then check 1.0.0.1. 
 
-***This is still the default i.e.:***
+***The new default is:***
 
 ```json5
-"priority": ["1111", "1001"]
+"priority": ["ipify", "identme", "icanhazip"]
 ```
 
 ### Consensus Algorithm
@@ -112,12 +112,13 @@ You can harden the consensus even more by **increasing the "majority"** in the c
 |              |                                              |            |           |
 | *ifconfigco* | https://ifconfig.co/json                     | IPv4/IPv6  | json      |
 | *myipcom*    | https://api.myip.com                         | IPv4/IPv6  | json      |
+| *cfcom*      | https://cloudflare.com/cdn-cgi/trace         | IPv4/IPv6  | linedtext |
 
 *Open an issue or a pull request to add more.*
 
 ***Note:*** You only **specify the service name** in the list used (*"priority" or "consensus"*) and the relevant IPv4/IPv6 URLs will be checked according to the type of records (A/AAAA) you've set in the configuration.
 
-`ifconfigco` and `myipcom` do not work with mixed A/AAAA records. So if you want both A and AAAA records do NOT use these or you'll get a configuration error.
+`ifconfigco`, `myipcom`, `cfcom` do not work with mixed A/AAAA records. So if you want both A and AAAA records do NOT use these or you'll get a configuration error.
 
 
 ## Configuration Overview
@@ -416,23 +417,17 @@ Logs only the IPs in a separate file. It's helpful for easily tracking IP change
 
 For now their free-tier plan offers:
 
-- 
-10 monitors & heartbeats, 1 status page
+-  10 monitors & heartbeats, 1 status page
 
-- 
-Slack & e-mail alerts
+-  Slack & e-mail alerts
 
-- 
-100,000 exceptions per month
+-  100,000 exceptions per month
 
-- 
-3 GB logs retained for 3 days
+-  3 GB logs retained for 3 days
 
-- 
-2B metrics retained for 30 days
+-  2B metrics retained for 30 days
 
-- 
-3 GB warehouse events stored for 30 days
+-  3 GB warehouse events stored for 30 days
 
 
 ### Setup
